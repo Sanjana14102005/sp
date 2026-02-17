@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TPGIT Digital Notice Board</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    color:white;
+    background:black;
+}
+
+/* HERO SECTION */
+.hero{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+}
+
+.hero video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    top:0;
+    left:0;
+    z-index:-2;
+}
+
+.hero-overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    z-index:-1;
+}
+
+.hero-content{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.college-name{
+    font-size:40px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+.typing-text{
+    font-size:22px;
+    margin-top:15px;
+    border-right:3px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 6s steps(60,end) infinite alternate,
+              blink 0.7s infinite;
+}
+
+@keyframes typing{
+    from{width:0}
+    to{width:100%}
+}
+
+@keyframes blink{
+    50%{border-color:transparent}
+}
+
+/* DROPDOWN */
+.dropdown{
+    margin-top:40px;
+    position:relative;
+}
+
+.dropbtn{
+    background:white;
+    color:black;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.dropbtn:hover{
+    transform:scale(1.1);
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    background:white;
+    min-width:220px;
+    border-radius:12px;
+    margin-top:10px;
+    overflow:hidden;
+}
+
+.dropdown-content button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:none;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.dropdown-content button:hover{
+    background:#0a3d62;
+    color:white;
+}
+
+.show{
+    display:block;
+}
+
+/* SECTION DESIGN */
+.section{
+    padding:80px 10%;
+    background:#f4f6f8;
+    color:#333;
+}
+
+.section h2{
+    text-align:center;
+    margin-bottom:40px;
+    color:#0a3d62;
+    font-size:30px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+    align-items:center;
+}
+
+.grid img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.grid p{
+    line-height:1.8;
+}
+
+/* FOOTER */
+.footer{
+    background:#111;
+    padding:20px;
+    text-align:center;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .college-name{
+        font-size:28px;
+    }
+
+    .typing-text{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <!-- CSE Related Animated Background Video -->
+    <video autoplay muted loop>
+        <source src="https://cdn.coverr.co/videos/coverr-programming-code-1605/1080p.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+        <div class="college-name">
+            TPGIT VELLORE
+        </div>
+
+        <div class="typing-text">
+            Welcome to Thanthai Periyar Government Institute Of Technology Digital Notice Board
+        </div>
+
+        <div class="dropdown">
+            <button onclick="toggleDropdown()" class="dropbtn">
+                Login ▼
+            </button>
+
+            <div id="loginDropdown" class="dropdown-content">
+                <button onclick="navigate('admin_login.html')">Admin Login</button>
+                <button onclick="navigate('faculty_login.html')">Faculty Login</button>
+                <button onclick="navigate('student_login.html')">Student Login</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION SECTION -->
+<section class="section">
+    <h2>Engineering Education Excellence</h2>
+    <div class="grid">
+        <img src="images/certificate.png" alt="Education">
+        <p>
+            TPGIT is committed to providing high-quality engineering education.
+            Our Computer Science and Engineering department focuses on innovation,
+            research, and practical learning experiences that prepare students
+            for real-world challenges.
+        </p>
+    </div>
+</section>
+
+<!-- PLACEMENT SECTION -->
+<section class="section">
+    <h2>Placement & Career Development</h2>
+    <div class="grid">
+        <p>
+            Our institution maintains strong industry connections and
+            consistently achieves excellent placement records.
+            Students are trained in technical, aptitude, and soft skills
+            to secure positions in leading IT and core companies.
+        </p>
+        <img src="images/placement.png" alt="Placement">
+    </div>
+</section>
+
+<!-- IT SECTION -->
+<section class="section">
+    <h2>IT Innovation & Research</h2>
+    <div class="grid">
+        <img src="images/it_lab.jpg" alt="IT Lab">
+        <p>
+            The CSE department provides advanced computing labs,
+            real-time project exposure, coding culture, hackathons,
+            and innovation-driven learning environments to develop
+            future-ready IT professionals.
+        </p>
+    </div>
+</section>
+
+<div class="footer">
+    © 2026 TPGIT Digital Notice Board | CSE Department
+</div>
+
+<script>
+function toggleDropdown(){
+    document.getElementById("loginDropdown").classList.toggle("show");
+}
+
+function oginDropdown");
+        if(dropdown.classList.contains('show')){
+            dropdown.classList.remove('show');
+        }navigate(page){
+    window.location.href=page;
+}
+
+window.onclick=function(event){
+    if(!event.target.matches('.dropbtn')){
+        let dropdown=document.getElementById("l
+    }
+}
+</script>
+
+</body>
+</html>
